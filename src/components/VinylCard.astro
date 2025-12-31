@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  vinyl: CollectionEntry<'vinyls'>;
+}
+
+const { vinyl } = Astro.props;
+const { data } = vinyl;
+---
+
+<a href={`/vinyl/${vinyl.slug}`} class="group relative block h-full">
+    <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-r from-pink-500 via-cyan-500 to-violet-500 opacity-0 blur transition duration-500 group-hover:opacity-75"></div>
+    
+    <div class="relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border-2 border-slate-900 bg-white p-4 transition-transform hover:-translate-y-1">
+        
+        <div class="flex justify-between items-center mb-2 text-[10px] uppercase font-bold text-slate-500">
+            <span>#{data.year}</span>
+            <span class="bg-slate-100 px-2 py-1 rounded-md">{data.format.split(',')[0]}</span>
+        </div>
+
+        <div class="aspect-square w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 relative">
+             <img 
+                src={data.image} 
+                alt={data.title} 
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy" 
+             />
+             <div class="absolute bottom-2 right-2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded shadow-sm border border-black">
+                {data.estado.split(' ')[0]}
+             </div>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-1">
+            <h3 class="text-lg font-black leading-tight uppercase truncate">{data.title}</h3>
+            <p class="text-sm font-semibold text-slate-600 truncate">{data.artist}</p>
+        </div>
+
+        <div class="mt-auto pt-4 flex gap-2">
+             <span class="inline-block rounded-full bg-cyan-100 px-2 py-1 text-[10px] font-bold text-cyan-800 border border-cyan-200">
+                {data.genre}
+             </span>
+        </div>
+    </div>
+</a>
