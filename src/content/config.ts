@@ -7,7 +7,7 @@ const vinyls = defineCollection({
     artist: z.string(),
     title: z.string(),
     year: z.number(),
-    original_year: z.number().optional(),
+    original_year: z.union([z.number(), z.string()]).optional() ,
     country: z.string().optional(),
     format: z.string(),
     type: z.string().optional(),
